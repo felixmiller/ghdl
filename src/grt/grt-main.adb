@@ -49,6 +49,10 @@ package body Grt.Main is
    pragma Import (C, Ghdl_Elaborate, "__ghdl_ELABORATE");
 
    --  Wrapper around elaboration just to return 0.
+   --  Called through Run_Through_Longjump, hence convention C.
+   function Ghdl_Elaborate_Wrapper return Integer;
+   pragma Convention (C, Ghdl_Elaborate_Wrapper);
+
    function Ghdl_Elaborate_Wrapper return Integer is
    begin
       Ghdl_Elaborate;

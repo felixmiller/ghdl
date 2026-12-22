@@ -41,11 +41,15 @@ package Grt.Processes is
    --  >= 0 in case of success (end of time reached).
    --  < 0 in case of failure or stop request.
    function Simulation return Integer;
+   pragma Convention (C, Simulation);
 
    --  Broken down version of Simulation.
+   --  Simulation, Simulation_Init and Simulation_Cycle are called through
+   --  Grt.Main.Run_Through_Longjump, hence convention C.
    function Simulation_Init return Integer;
-   pragma Export (Ada, Simulation_Init, "__ghdl_simulation_init");
+   pragma Export (C, Simulation_Init, "__ghdl_simulation_init");
    function Simulation_Cycle return Integer;
+   pragma Convention (C, Simulation_Cycle);
    procedure Simulation_Finish;
 
    function Simulation_Step return Integer;

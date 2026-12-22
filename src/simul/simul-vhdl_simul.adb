@@ -3715,6 +3715,10 @@ package body Simul.Vhdl_Simul is
 
    type Convert_Instance_Acc is access Convert_Instance_Type;
 
+   --  Called through Grt.Signals.Conversion_Func_Acc, hence convention C.
+   procedure Conversion_Proc (Data : System.Address);
+   pragma Convention (C, Conversion_Proc);
+
    procedure Conversion_Proc (Data : System.Address) is
       Conv : Convert_Instance_Type;
       pragma Import (Ada, Conv);

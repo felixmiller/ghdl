@@ -51,10 +51,13 @@ package Grt.Main is
    procedure Ghdl_Init_Top_Generics;
    pragma Export (C, Ghdl_Init_Top_Generics, "__ghdl_init_top_generics");
 
+   --  The handler is called from C (jumps.c): it must have convention C.
+   --  With GNAT-LLVM for wasm32, convention Ada differs from C.
    type Run_Handler is access function return Integer;
+   pragma Convention (C, Run_Handler);
 
    --  Run HAND through a wrapper that catch some errors (in particular on
    --  windows).  Returns < 0 in case of error.
    function Run_Through_Longjump (Hand : Run_Handler) return Integer;
-   pragma Import (Ada, Run_Through_Longjump, "__ghdl_run_through_longjump");
+   pragma Import (C, Run_Through_Longjump, "__ghdl_run_through_longjump");
 end Grt.Main;
