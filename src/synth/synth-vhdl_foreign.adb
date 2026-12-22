@@ -40,6 +40,19 @@ package body Synth.Vhdl_Foreign is
    --  Avoid multiple lookups (and decoding of FOREIGN value).
    --  TODO: maybe also cache the caller ?
 
+   --  Intrinsics are called through the profile of their VHDL declaration
+   --  (see Profiles below), so the result of get_assert_count (natural) is
+   --  a 32-bit integer, while Ghdl_Get_Assert_Count returns a 64-bit one.
+   --  The mismatch is harmless with the usual native ABIs, but an indirect
+   --  call with a wrong signature traps on WebAssembly.
+   function Get_Assert_Count_I32 (Level : Ghdl_E8) return Ghdl_I32;
+   pragma Convention (C, Get_Assert_Count_I32);
+
+   function Get_Assert_Count_I32 (Level : Ghdl_E8) return Ghdl_I32 is
+   begin
+      return Ghdl_I32 (Grt.Asserts.Ghdl_Get_Assert_Count (Level));
+   end Get_Assert_Count_I32;
+
    function Get_Intrinsic_Address (Decl : Iir) return Address
    is
       use Std_Names;
@@ -47,7 +60,7 @@ package body Synth.Vhdl_Foreign is
    begin
       case Id is
          when Name_Get_Assert_Count =>
-            return Grt.Asserts.Ghdl_Get_Assert_Count'Address;
+            return Get_Assert_Count_I32'Address;
          when Name_Clear_Assert_Count =>
             return Grt.Asserts.Ghdl_Clear_Assert_Count'Address;
          when Name_Control_Simulation
