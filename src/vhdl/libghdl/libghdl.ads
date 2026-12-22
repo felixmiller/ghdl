@@ -18,6 +18,8 @@ with Types; use Types;
 with Vhdl.Nodes; use Vhdl.Nodes;
 with Libghdl_Synth;
 pragma Unreferenced (Libghdl_Synth);
+with Libghdl_Synth_C;
+pragma Unreferenced (Libghdl_Synth_C);
 
 package Libghdl is
    --  Perform early initializations, and set hooks.

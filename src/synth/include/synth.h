@@ -16,6 +16,28 @@
   along with this program.  If not, see <gnu.org/licenses>.
 */
 
+//  C-convention wrappers, see libghdl_synth_c.ads.
+#define ghdlcomp__disp_config \
+  ghdl_c__ghdlcomp__disp_config
+#define ghdlmain__disp_ghdl_version \
+  ghdl_c__ghdlmain__disp_ghdl_version
+#define ghdlsynth__ghdl_synth \
+  ghdl_c__ghdlsynth__ghdl_synth
+#define ghdlsynth__init_for_ghdl_synth \
+  ghdl_c__ghdlsynth__init_for_ghdl_synth
+#define libghdl_synth__ghdl_synth_read \
+  ghdl_c__libghdl_synth__ghdl_synth_read
+#define libghdl_synth__ghdl_synth_with_params \
+  ghdl_c__libghdl_synth__ghdl_synth_with_params
+#define name_table__get_address \
+  ghdl_c__name_table__get_address
+#define name_table__get_identifier_with_len \
+  ghdl_c__name_table__get_identifier_with_len
+#define synth__vhdl_context__get_instance_module \
+  ghdl_c__synth__vhdl_context__get_instance_module
+#define synth__vhdl_context__get_top_module \
+  ghdl_c__synth__vhdl_context__get_top_module
+
 namespace GhdlSynth {
   struct logic_32 {
     unsigned int va;
@@ -24,7 +46,7 @@ namespace GhdlSynth {
 
   //  Use struct wrappers for type safety.
   //  Convention: W for wrapped, D for direct, B for boolean, V for void
-#define GHDLSYNTH_ADA_PREFIX(N) netlists__##N
+#define GHDLSYNTH_ADA_PREFIX(N) ghdl_c__netlists__##N
 #define GHDLSYNTH_ADA_WRAPPER_WW(NAME, RESTYPE, ARGTYPE) \
   extern "C" unsigned int GHDLSYNTH_ADA_PREFIX(NAME) (unsigned int); \
   inline RESTYPE NAME(ARGTYPE arg) { \
@@ -144,8 +166,18 @@ namespace GhdlSynth {
   GHDLSYNTH_ADA_WRAPPER_DWD(get_param_uns32, unsigned int, Instance, Param_Idx);
   GHDLSYNTH_ADA_WRAPPER_WWD(get_param_pval, Pval, Instance, Param_Idx);
   GHDLSYNTH_ADA_WRAPPER_DW(get_pval_length, unsigned int, Pval);
-  GHDLSYNTH_ADA_WRAPPER_DWD(read_pval, struct logic_32, Pval, unsigned int);
-  GHDLSYNTH_ADA_WRAPPER_VWDD(write_pval, Pval, unsigned int, struct logic_32);
+  extern "C" unsigned int ghdl_c__netlists__read_pval_val (unsigned int, unsigned int);
+  extern "C" unsigned int ghdl_c__netlists__read_pval_zx (unsigned int, unsigned int);
+  inline struct logic_32 read_pval(Pval p, unsigned int off) {
+    struct logic_32 res;
+    res.va = ghdl_c__netlists__read_pval_val (p.id, off);
+    res.zx = ghdl_c__netlists__read_pval_zx (p.id, off);
+    return res;
+  }
+  extern "C" void ghdl_c__netlists__write_pval (unsigned int, unsigned int, unsigned int, unsigned int);
+  inline void write_pval(Pval p, unsigned int off, struct logic_32 v) {
+    ghdl_c__netlists__write_pval (p.id, off, v.va, v.zx);
+  }
   GHDLSYNTH_ADA_WRAPPER_WD(create_pval4, Pval, unsigned int);
   GHDLSYNTH_ADA_WRAPPER_WD(create_pval2, Pval, unsigned int);
 
@@ -170,7 +202,7 @@ namespace GhdlSynth {
 
   //  Utils
 #undef GHDLSYNTH_ADA_PREFIX
-#define GHDLSYNTH_ADA_PREFIX(N) netlists__utils__##N
+#define GHDLSYNTH_ADA_PREFIX(N) ghdl_c__netlists__utils__##N
   GHDLSYNTH_ADA_WRAPPER_DW(get_id, Module_Id, Instance);
   GHDLSYNTH_ADA_WRAPPER_WWD(get_input_name, Sname, Module, Port_Idx);
   GHDLSYNTH_ADA_WRAPPER_WWD(get_output_name, Sname, Module, Port_Idx);
