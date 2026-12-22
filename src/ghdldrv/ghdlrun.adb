@@ -82,6 +82,7 @@ with Grt.Backtraces;
 
 with Ghdlcomp; use Ghdlcomp;
 with Grtlink;
+with Ghdlrun_Config;
 
 package body Ghdlrun is
    type Run_Mode_Kind is
@@ -96,7 +97,8 @@ package body Ghdlrun is
       Run_Elab_Jit
      );
 
-   Run_Mode : Run_Mode_Kind := Run_Jit;
+   Run_Mode : Run_Mode_Kind :=
+     (if Ghdlrun_Config.Default_Interp then Run_Interp else Run_Jit);
 
    procedure Compile_Init (Analyze_Only : Boolean) is
    begin
