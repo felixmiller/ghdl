@@ -65,7 +65,6 @@ package Verilog.Storages is
    pragma Import (C, Realloc);
 
    procedure Memcpy (Dst : Data_Ptr; Src : Data_Ptr; Sz : Storage_Index);
-   pragma Import (C, Memcpy);
 
    procedure Free (F : Data_Ptr);
    pragma Import (C, Free);

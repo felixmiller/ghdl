@@ -58,7 +58,13 @@ package Grt.Stdio is
      (buffer : voids; size : size_t; count : size_t; stream : FILEs)
      return size_t;
 
+   --  The procedure forms below call the function forms and ignore the
+   --  result.  Importing a C function as a procedure would give it a
+   --  signature different from the C prototype, which WebAssembly rejects.
+   --  Each pragma Import is placed before the procedure is declared, so
+   --  that it applies to the function only.
    function fputc (c : int; stream : FILEs) return int;
+   pragma Import (C, fputc, "putc_unlocked");
    procedure fputc (c : int; stream : FILEs);
 
    function fputs (s : chars; stream : FILEs) return int;
@@ -68,6 +74,7 @@ package Grt.Stdio is
    function ungetc (c : int; stream : FILEs) return int;
 
    function fflush (stream : FILEs) return int;
+   pragma Import (C, fflush);
    procedure fflush (stream : FILEs);
 
    function feof (stream : FILEs) return int;
@@ -75,6 +82,7 @@ package Grt.Stdio is
    function ftell (stream : FILEs) return long;
 
    function fclose (stream : FILEs) return int;
+   pragma Import (C, fclose);
    procedure fclose (Stream : FILEs);
 private
    --  This is a little bit dubious, but this package should be preelaborated,
@@ -91,16 +99,13 @@ private
    pragma Import (C, fread);
 
    pragma Import (C, fputs);
-   pragma Import (C, fputc, "putc_unlocked");
 
    pragma Import (C, fgetc, "getc_unlocked");
    pragma Import (C, fgets);
    pragma Import (C, ungetc);
 
-   pragma Import (C, fflush);
    pragma Import (C, feof, "feof_unlocked");
    pragma Import (C, ftell);
-   pragma Import (C, fclose);
 
    pragma Import (C, stdout, "__ghdl_get_stdout");
    pragma Import (C, stderr, "__ghdl_get_stderr");

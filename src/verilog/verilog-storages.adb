@@ -20,6 +20,20 @@ package body Verilog.Storages is
       return To_Storage (Data)(Off)'Address;
    end "+";
 
+   procedure Memcpy (Dst : Data_Ptr; Src : Data_Ptr; Sz : Storage_Index)
+   is
+      --  memcpy returns its first argument: import it as a function, so
+      --  that the signature matches the C prototype (WebAssembly).
+      function Memcpy_C (Dst : Data_Ptr; Src : Data_Ptr; Sz : Storage_Index)
+                        return Data_Ptr;
+      pragma Import (C, Memcpy_C, "memcpy");
+
+      R : Data_Ptr;
+      pragma Unreferenced (R);
+   begin
+      R := Memcpy_C (Dst, Src, Sz);
+   end Memcpy;
+
    function Is_Null (Data : Data_Ptr) return Boolean
    is
       use System;

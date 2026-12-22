@@ -48,8 +48,17 @@ package body Grt.Names is
                        Name : Ghdl_Str_Len_Ptr;
                        Is_Path : Boolean)
    is
-      procedure Memcpy (Dst : Address; Src : Address; Len : Integer);
-      pragma Import (C, Memcpy);
+      function Memcpy_C (Dst : Address; Src : Address; Len : Integer)
+                        return Address;
+      pragma Import (C, Memcpy_C, "memcpy");
+
+      procedure Memcpy (Dst : Address; Src : Address; Len : Integer)
+      is
+         R : Address;
+         pragma Unreferenced (R);
+      begin
+         R := Memcpy_C (Dst, Src, Len);
+      end Memcpy;
 
       Len : Ghdl_Index_Type;
       Base : Std_String_Basep;

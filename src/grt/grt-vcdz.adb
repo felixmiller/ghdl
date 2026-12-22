@@ -49,9 +49,12 @@ package body Grt.Vcdz is
       R := gzputc (Stream, Character'Pos (C));
    end My_Vcd_Putc;
 
-   procedure My_Vcd_Close is
+   procedure My_Vcd_Close
+   is
+      R : int;
+      pragma Unreferenced (R);
    begin
-      gzclose (Stream);
+      R := gzclose (Stream);
       Stream := NULL_gzFile;
    end My_Vcd_Close;
 

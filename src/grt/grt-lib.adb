@@ -38,11 +38,15 @@ package body Grt.Lib is
    procedure Ghdl_Memcpy
      (Dest : Ghdl_Ptr; Src : Ghdl_Ptr; Size : Ghdl_Index_Type)
    is
-      procedure Memmove
-        (Dest : Ghdl_Ptr; Src : Ghdl_Ptr; Size : Ghdl_Index_Type);
+      function Memmove
+        (Dest : Ghdl_Ptr; Src : Ghdl_Ptr; Size : Ghdl_Index_Type)
+        return Ghdl_Ptr;
       pragma Import (C, Memmove);
+
+      R : Ghdl_Ptr;
+      pragma Unreferenced (R);
    begin
-      Memmove (Dest, Src, Size);
+      R := Memmove (Dest, Src, Size);
    end Ghdl_Memcpy;
 
    procedure Do_Report (Msg : String;
@@ -414,13 +418,16 @@ package body Grt.Lib is
 
    function Ghdl_Malloc0 (Size : Ghdl_Index_Type) return Ghdl_Ptr
    is
-      procedure Memset (Ptr : Ghdl_Ptr; C : Integer; Size : Ghdl_Index_Type);
+      function Memset (Ptr : Ghdl_Ptr; C : Integer; Size : Ghdl_Index_Type)
+                      return Ghdl_Ptr;
       pragma Import (C, Memset);
 
       Res : Ghdl_Ptr;
+      R : Ghdl_Ptr;
+      pragma Unreferenced (R);
    begin
       Res := C_Malloc (Size);
-      Memset (Res, 0, Size);
+      R := Memset (Res, 0, Size);
       return Res;
    end Ghdl_Malloc0;
 

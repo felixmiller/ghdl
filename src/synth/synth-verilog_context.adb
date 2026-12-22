@@ -126,9 +126,19 @@ package body Synth.Verilog_Context is
 
    procedure Allocate_Frame_For_Scope (Scope : Scope_Acc)
    is
+      function Memcpy_C
+        (Dest : Frame_Ptr; Src : Frame_Ptr; Len : Storage_Index)
+        return Frame_Ptr;
+      pragma Import (C, Memcpy_C, "memcpy");
+
       procedure Memcpy
-        (Dest : Frame_Ptr; Src : Frame_Ptr; Len : Storage_Index);
-      pragma Import (C, Memcpy);
+        (Dest : Frame_Ptr; Src : Frame_Ptr; Len : Storage_Index)
+      is
+         R : Frame_Ptr;
+         pragma Unreferenced (R);
+      begin
+         R := Memcpy_C (Dest, Src, Len);
+      end Memcpy;
 
       procedure Free (Ptr : Frame_Ptr);
       pragma Import (C, Free);

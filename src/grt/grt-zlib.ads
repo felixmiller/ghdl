@@ -40,6 +40,6 @@ package Grt.Zlib is
    function gzopen (Path : chars; Mode : chars) return gzFile;
    pragma Import (C, gzopen);
 
-   procedure gzclose (File : gzFile);
+   function gzclose (File : gzFile) return int;
    pragma Import (C, gzclose);
 end Grt.Zlib;
