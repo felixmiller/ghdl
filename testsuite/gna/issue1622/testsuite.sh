@@ -7,8 +7,8 @@
 # with "multiple definition" errors.  GHDL now reports the collision.
 # Only the compiled backends (gcc, llvm) write object files; the JIT
 # backends (mcode, llvm-jit) do not and are not affected.  See issue1622.
-if "$GHDL" --version | grep -q "JIT code generator"; then
-  echo "This test needs a backend that writes object files, skipped on a JIT (see issue1622)"
+if "$GHDL" --version | grep -qE "JIT code generator|interpretation"; then
+  echo "This test needs a backend that writes object files, skipped on a JIT or interpreter (see issue1622)"
   exit 0
 fi
 
